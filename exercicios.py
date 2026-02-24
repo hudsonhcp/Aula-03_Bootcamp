@@ -11,40 +11,78 @@ while condicao == False:
         preço = float(input('Digite o valor do produto: R$ '))
 
     except:
-        print('Dados cadastrados incorretamente.')
+        print('Dados cadastrados incorretamente. Cadastre os dados corretamente')
 
-    if (preço and quantidade) > 0:
-        print('Dados válidos!!!')
-        condicao = True
     else:
-        print('Dados inválidos!!!')
+        if (preço and quantidade) > 0:
+            print('Dados válidos!!!')
+            condicao = True
+
+print(f"Quantidade: {quantidade}\nPreço: {preço}")
 
 #%%
 ### Exercício 2: Classificação de Dados de Sensor
-# Imagine que você está trabalhando com dados de sensores IoT. 
-# Os dados incluem medições de temperatura. Você precisa classificar cada leitura 
-# como 'Baixa', 'Normal' ou 'Alta'. Considerando que:
+# Imagine que você está trabalhando com dados de sensores IoT. Os dados incluem medições de temperatura. Você precisa classificar cada leitura como 'Baixa', 'Normal' ou 'Alta'. Considerando que:
+
+
 
 #%%
 ### Exercício 3: Filtragem de Logs por Severidade
-# Você está analisando logs de uma aplicação e precisa filtrar mensagens 
-# com severidade 'ERROR'. Dado um registro de log em formato de dicionário 
-# como `log = {'timestamp': '2021-06-23 10:00:00', 'level': 'ERROR', 'message': 'Falha na conexão'}`, 
-# escreva um programa que imprima a mensagem se a severidade for 'ERROR'.
+# Você está analisando logs de uma aplicação e precisa filtrar mensagens com severidade 'ERROR'.
+# Cada log é um dicionário com chaves 'timestamp', 'level' e 'message'.
+# Se houver vários registros, coloque-os em uma lista e itere sobre ela.
+
+logs = [
+    {'timestamp': '2021-06-23 10:00:00', 'level': 'INFO',    'message': 'Iniciando sistema'},
+    {'timestamp': '2021-06-23 10:05:00', 'level': 'ERROR',   'message': 'Falha na conexão'},
+    {'timestamp': '2021-06-23 10:10:00', 'level': 'WARNING', 'message': 'Uso de memória alto'},
+]
+
+for l in logs:
+    if l.get('level') == 'ERROR':
+        print(f"{l['timestamp']} - {l['message']}")
+
 
 #%%
 ### Exercício 4: Validação de Dados de Entrada
-# Antes de processar os dados de usuários em um sistema de recomendação, 
-# você precisa garantir que cada usuário tenha idade entre 18 e 65 anos e tenha 
-# fornecido um email válido. Escreva um programa que valide essas condições 
-# e imprima "Dados de usuário válidos" ou o erro específico encontrado.
+# Antes de processar os dados de usuários em um sistema de recomendação, você precisa garantir que cada usuário tenha idade entre 18 e 65 anos e tenha fornecido um email válido. Escreva um programa que valide essas condições e imprima "Dados de usuário válidos" ou o erro específico encontrado.
+from datetime import datetime
+
+ano = datetime.now().year
+
+condicao = True
+
+while condicao:
+    try:
+        nascimento = int(input('Em qual ano você nasceu'))
+        email = input("Digite seu e-mail: ")
+    except: # type: ignore
+        print("Digite os dados corretamente")
+    else:
+        idade = ano - nascimento
+        if ((idade) >= 18 and  (idade) <= 65) and "@" in email:
+            print("Dados usuários válidos.")
+            condicao = False
+
+print(f"Idade: {idade}\nE-mail: {email}")
+
 
 #%%
 ### Exercício 5: Detecção de Anomalias em Dados de Transações
-# Você está trabalhando em um sistema de detecção de fraude e precisa identificar 
-# transações suspeitas. Uma transação é considerada suspeita se o valor for superior 
-# a R$ 10.000 ou se ocorrer fora do horário comercial (antes das 9h ou depois das 18h). 
-# Dada uma transação como `transacao = {'valor': 12000, 'hora': 20}`, verifique se ela é suspeita.
+# Você está trabalhando em um sistema de detecção de fraude e precisa identificar transações suspeitas. Uma transação é considerada suspeita se o valor for superior a R$ 10.000 ou se ocorrer fora do horário comercial (antes das 9h ou depois das 18h). Dada uma transação como `transacao = {'valor': 12000, 'hora': 20}`, verifique se ela é suspeita.
+
+transacoes = [{'valor': 12000, 'hora': 20},
+              {'valor': 1000, 'hora': 16},
+              {'valor': 12000, 'hora': 12},
+              {'valor': 5000, 'hora': 20},
+              {'valor': 5000, 'hora': 14}]
+
+for _ in transacoes:
+    condicao_hora = (_["hora"] >= 0 and _["hora"] < 9) or (_["hora"] > 18 and _["hora"] <= 24)
+    condicao_dinheiro = _["valor"] > 10000
+    if condicao_hora or condicao_dinheiro:
+        print(f"{_}\nCondição Suspeita")
+
 
 #%%
 ### Exercício 6. Contagem de Palavras em Textos
@@ -58,9 +96,15 @@ dict_palavras = {}
 
 for p in palavras:
     if p in dict_palavras:
-        dict_palavras[p] += 1
+        if p in ['.', ',', ':', ';']:
+            pass
+        else:
+            dict_palavras[p] += 1
     else:
-        dict_palavras[p] = 1
+        if p in ['.', ',', ':', ';']:
+            pass
+        else:
+            dict_palavras[p] = 1
 
 dict_palavras
 
