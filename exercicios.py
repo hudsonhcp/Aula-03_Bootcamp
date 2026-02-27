@@ -120,6 +120,20 @@ dict_palavras
 ### Exercício 9. Extração de Subconjuntos de Dados
 # Objetivo:** Dada uma lista de números, extrair apenas aqueles que são pares.
 
+import random
+
+random.randint(1,100)
+
+lista_de_numeros = [random.randint(1,100) for i in range(100)]
+pares = [i for i in lista_de_numeros if i%2 == 0]
+
+print("Os números pares são: ", end = "")
+for p in pares:
+    if p == pares[-1]:
+        print(f"{p}", end = ".")
+    else:
+        print(f"{p}", end = ", ")
+
 #%%
 ### Exercício 10. Agregação de Dados por Categoria
 # Objetivo:** Dado um conjunto de registros de vendas, calcular o total de vendas por categoria.
@@ -130,9 +144,32 @@ dict_palavras
 ### Exercício 11. Leitura de Dados até Flag
 # Ler dados de entrada até que uma palavra-chave específica ("sair") seja fornecida.
 
+condicao = True
+
+while condicao:
+    palavra = input("Digite um número ou sair para encerrar o programa: ").lower()
+    if palavra == "sair":
+        print('Programa encerado.')
+        condicao = False
+    else:
+        print("Continuando...")
+
 #%%
 ### Exercício 12. Validação de Entrada
 # Solicitar ao usuário um número dentro de um intervalo específico até que a entrada seja válida.
+
+condicao = True
+
+while condicao:
+    try:
+        numero = int(input("Digite um número inteiro entre 40 e 60"))
+        if numero < 40 or numero > 60:
+            print('Número inválido!')
+        else:
+            print('Correto. Encerrando o programa.')
+            condicao = False
+    except:
+        print("Digite um número inteiro!!!")
 
 #%%
 ### Exercício 13. Consumo de API Simulado
@@ -145,3 +182,13 @@ dict_palavras
 #%%
 ### Exercício 15. Processamento de Dados com Condição de Parada
 # Processar itens de uma lista até encontrar um valor específico que indica a parada.
+
+lista = [random.randint(1,100) for i in range(100)]
+maior = max(lista)
+
+for l in lista:
+    if l == maior:
+        print(f"Esse é o maior número da lista: {maior}!!!")
+        break
+    else:
+        print(l)
