@@ -3,7 +3,7 @@
 nome_valido = False
 
 
-while nome_valido == False:
+while nome_valido is False:
     try:
         nome = input('Digite seu nome: ')
 
@@ -24,7 +24,7 @@ while nome_valido == False:
 
 salario_valido = False
 
-while not salario_valido:
+while salario_valido is False:
     try:
         salario = float(input('Digite o valor do seu salário: '))
     except ValueError:
@@ -47,7 +47,7 @@ while not salario_valido:
 
 bonus_valido = False
 
-while bonus_valido == False:
+while bonus_valido is False:
 
     try:
         bonus = float(input('Digite o valor do bônus recebido (%): ')) / 100
